@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('adding commands') {
+            steps {
+                script {
+                    // Example: print a message
+                    echo "Hello, Jenkins Pipeline!"
+
+                    // Example: run a shell command
+                    sh 'ls -l'
+
+                    // Example: run multiple commands
+                    sh '''
+                        echo "Listing current directory..."
+                        pwd
+                        ls -al
+                    '''
+                }
+            }
+        }
+    }
+}
